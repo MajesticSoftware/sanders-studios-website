@@ -17,7 +17,7 @@ export default function Footer() {
           >
             <h3 className="text-2xl font-bold mb-4">
               <span className="text-white">SANDERS</span>
-              <span className="text-orange-500"> STUDIOS</span>
+              <span className="text-brass"> STUDIOS</span>
             </h3>
             <p className="text-gray-400 text-sm leading-relaxed">
               Brooklyn&apos;s premier versatile production and event space. 
@@ -28,7 +28,7 @@ export default function Footer() {
                 href="https://www.instagram.com/sandersstudiosnyc/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:bg-brass hover:text-white transition-all"
               >
                 <Instagram size={18} />
               </a>
@@ -36,7 +36,7 @@ export default function Footer() {
                 href="https://www.facebook.com/Sanders-Studios-NYC-101083389202276/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:bg-brass hover:text-white transition-all"
               >
                 <Facebook size={18} />
               </a>
@@ -63,7 +63,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-orange-500 text-sm transition-colors"
+                    className="text-gray-400 hover:text-brass text-sm transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -100,21 +100,21 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4 tracking-wider">CONTACT</h4>
             <ul className="space-y-4">
               <li className="flex items-start space-x-3">
-                <MapPin className="text-orange-500 flex-shrink-0 mt-1" size={18} />
+                <MapPin className="text-brass flex-shrink-0 mt-1" size={18} />
                 <span className="text-gray-400 text-sm">
                   525 Waverly Avenue<br />
                   Brooklyn, NY 11238
                 </span>
               </li>
               <li className="flex items-center space-x-3">
-                <Phone className="text-orange-500" size={18} />
-                <a href="tel:917-771-4922" className="text-gray-400 text-sm hover:text-orange-500 transition-colors">
+                <Phone className="text-brass" size={18} />
+                <a href="tel:917-771-4922" className="text-gray-400 text-sm hover:text-brass transition-colors">
                   (917) 771-4922
                 </a>
               </li>
               <li className="flex items-center space-x-3">
-                <Mail className="text-orange-500" size={18} />
-                <a href="mailto:info@sandersstudiosbk.com" className="text-gray-400 text-sm hover:text-orange-500 transition-colors">
+                <Mail className="text-brass" size={18} />
+                <a href="mailto:info@sandersstudiosbk.com" className="text-gray-400 text-sm hover:text-brass transition-colors">
                   info@sandersstudiosbk.com
                 </a>
               </li>

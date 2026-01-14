@@ -119,19 +119,19 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="glass-card rounded-3xl p-8 hover:border-orange-500/50 transition-all duration-500 group"
+                className="glass-card rounded-3xl p-8 hover:border-brass/50 transition-all duration-500 group"
               >
-                <div className="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
-                  <service.icon className="w-7 h-7 text-orange-500" />
+                <div className="w-14 h-14 bg-brass/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brass/20 transition-colors">
+                  <service.icon className="w-7 h-7 text-brass" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-orange-500 transition-colors">
+                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-brass transition-colors">
                   {service.title}
                 </h3>
                 <p className="text-gray-400 mb-6">{service.description}</p>
                 <ul className="space-y-2">
                   {service.features.map((feature) => (
                     <li key={feature} className="flex items-center text-sm text-gray-500">
-                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full mr-3" />
+                      <span className="w-1.5 h-1.5 bg-brass rounded-full mr-3" />
                       {feature}
                     </li>
                   ))}
@@ -172,7 +172,7 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className="px-6 py-3 bg-white/5 border border-white/10 rounded-full text-gray-400 hover:border-orange-500/50 hover:text-white transition-all cursor-default"
+                className="px-6 py-3 bg-white/5 border border-white/10 rounded-full text-gray-400 hover:border-brass/50 hover:text-white transition-all cursor-default"
               >
                 {service}
               </motion.span>
@@ -205,7 +205,7 @@ export default function ServicesPage() {
                     '10+ years of experience',
                   ].map((item) => (
                     <li key={item} className="flex items-start text-gray-400">
-                      <span className="w-2 h-2 bg-orange-500 rounded-full mr-4 mt-2" />
+                      <span className="w-2 h-2 bg-brass rounded-full mr-4 mt-2" />
                       {item}
                     </li>
                   ))}
@@ -219,7 +219,7 @@ export default function ServicesPage() {
                   { value: '24/7', label: 'Support' },
                 ].map((stat) => (
                   <div key={stat.label} className="bg-white/5 rounded-2xl p-6 text-center">
-                    <div className="text-3xl font-bold text-orange-500">{stat.value}</div>
+                    <div className="text-3xl font-bold text-brass">{stat.value}</div>
                     <div className="text-gray-500 text-sm mt-1">{stat.label}</div>
                   </div>
                 ))}
@@ -230,7 +230,7 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-t from-orange-500/10 to-transparent">
+      <section className="py-20 bg-gradient-to-t from-brass/10 to-transparent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -246,14 +246,14 @@ export default function ServicesPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center px-10 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center justify-center px-10 py-4 bg-brass hover:bg-brass/80 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105"
               >
                 Get a Quote
                 <ArrowRight className="ml-2" size={20} />
               </Link>
               <Link
                 href="/studios"
-                className="inline-flex items-center justify-center px-10 py-4 border border-white/20 hover:border-orange-500 text-white font-semibold rounded-full transition-all duration-300"
+                className="inline-flex items-center justify-center px-10 py-4 border border-white/20 hover:border-brass text-white font-semibold rounded-full transition-all duration-300"
               >
                 Explore Our Spaces
               </Link>

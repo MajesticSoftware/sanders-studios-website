@@ -27,13 +27,13 @@ export default function Navigation() {
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="relative w-10 h-10 rounded-full overflow-hidden"
+                className="relative w-12 h-8 overflow-hidden"
               >
                 <Image
-                  src="/images/LOGO_edited.jpg"
+                  src="/images/SANDERS_STUDIOS_FinalLogo.jpg"
                   alt="Sanders Studios"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                 />
               </motion.div>
               <motion.div
@@ -43,7 +43,7 @@ export default function Navigation() {
                 className="text-xl font-bold tracking-wider"
               >
                 <span className="text-white">SANDERS</span>
-                <span className="text-orange-500"> STUDIOS</span>
+                <span className="text-brass"> STUDIOS</span>
               </motion.div>
             </Link>
 
@@ -58,10 +58,10 @@ export default function Navigation() {
                 >
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-orange-500 text-sm font-medium tracking-widest transition-colors duration-300 relative group"
+                    className="text-gray-300 hover:text-brass text-sm font-medium tracking-widest transition-colors duration-300 relative group"
                   >
                     {link.label}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brass transition-all duration-300 group-hover:w-full" />
                   </Link>
                 </motion.div>
               ))}
@@ -71,7 +71,7 @@ export default function Navigation() {
                   href="https://www.instagram.com/sandersstudiosnyc/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-orange-500 transition-colors"
+                  className="text-gray-400 hover:text-brass transition-colors"
                 >
                   <Instagram size={20} />
                 </a>
@@ -79,7 +79,7 @@ export default function Navigation() {
                   href="https://www.facebook.com/Sanders-Studios-NYC-101083389202276/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-orange-500 transition-colors"
+                  className="text-gray-400 hover:text-brass transition-colors"
                 >
                   <Facebook size={20} />
                 </a>
@@ -117,7 +117,7 @@ export default function Navigation() {
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="block text-gray-300 hover:text-orange-500 text-lg font-medium tracking-widest py-2 transition-colors"
+                    className="block text-gray-300 hover:text-brass text-lg font-medium tracking-widest py-2 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -129,7 +129,7 @@ export default function Navigation() {
                   href="https://www.instagram.com/sandersstudiosnyc/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-orange-500 transition-colors"
+                  className="text-gray-400 hover:text-brass transition-colors"
                 >
                   <Instagram size={24} />
                 </a>
@@ -137,7 +137,7 @@ export default function Navigation() {
                   href="https://www.facebook.com/Sanders-Studios-NYC-101083389202276/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-orange-500 transition-colors"
+                  className="text-gray-400 hover:text-brass transition-colors"
                 >
                   <Facebook size={24} />
                 </a>

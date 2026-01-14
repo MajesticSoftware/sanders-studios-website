@@ -135,7 +135,7 @@ export default function StudiosPage() {
               { value: '6', label: 'Restrooms' },
             ].map((stat, index) => (
               <div key={index} className="glass-card rounded-2xl p-6 text-center">
-                <div className="text-3xl font-bold text-orange-500">{stat.value}</div>
+                <div className="text-3xl font-bold text-brass">{stat.value}</div>
                 <div className="text-gray-500 text-sm mt-1">{stat.label}</div>
               </div>
             ))}
@@ -167,7 +167,7 @@ export default function StudiosPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="absolute bottom-6 left-6">
-                      <span className="text-sm text-orange-500 font-medium">{studio.level}</span>
+                      <span className="text-sm text-brass font-medium">{studio.level}</span>
                       <h3 className="text-3xl font-bold text-white">{studio.name}</h3>
                     </div>
                   </div>
@@ -175,7 +175,7 @@ export default function StudiosPage() {
                   {/* Content */}
                   <div className="p-8 md:p-10">
                     <div className="flex items-center gap-4 mb-4">
-                      <span className="text-orange-500 font-medium">{studio.subtitle}</span>
+                      <span className="text-brass font-medium">{studio.subtitle}</span>
                     </div>
                     <p className="text-gray-400 mb-6 leading-relaxed">{studio.description}</p>
 
@@ -213,7 +213,7 @@ export default function StudiosPage() {
                         {studio.idealFor.map((item) => (
                           <span
                             key={item}
-                            className="text-xs text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full"
+                            className="text-xs text-brass bg-brass/10 px-3 py-1 rounded-full"
                           >
                             {item}
                           </span>
@@ -229,7 +229,7 @@ export default function StudiosPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-t from-orange-500/10 to-transparent">
+      <section className="py-20 bg-gradient-to-t from-brass/10 to-transparent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -244,7 +244,7 @@ export default function StudiosPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center justify-center px-8 py-4 bg-brass hover:bg-brass/80 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105"
             >
               Book a Tour
               <ArrowRight className="ml-2" size={20} />

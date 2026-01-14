@@ -84,7 +84,7 @@ export default function ContactPage() {
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className="text-orange-500 hover:text-orange-400 font-medium"
+                    className="text-brass hover:text-sandstone font-medium"
                   >
                     Send Another Message
                   </button>
@@ -103,7 +103,7 @@ export default function ContactPage() {
                         required
                         value={formState.firstName}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors"
+                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brass transition-colors"
                         placeholder="John"
                       />
                     </div>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                         name="lastName"
                         value={formState.lastName}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors"
+                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brass transition-colors"
                         placeholder="Doe"
                       />
                     </div>
@@ -134,7 +134,7 @@ export default function ContactPage() {
                       required
                       value={formState.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors"
+                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brass transition-colors"
                       placeholder="john@example.com"
                     />
                   </div>
@@ -150,7 +150,7 @@ export default function ContactPage() {
                       required
                       value={formState.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors"
+                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brass transition-colors"
                       placeholder="(555) 123-4567"
                     />
                   </div>
@@ -164,7 +164,7 @@ export default function ContactPage() {
                       name="eventType"
                       value={formState.eventType}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-orange-500 transition-colors"
+                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-brass transition-colors"
                     >
                       <option value="" className="bg-[#1a1a1a]">Select an event type</option>
                       <option value="wedding" className="bg-[#1a1a1a]">Wedding</option>
@@ -187,7 +187,7 @@ export default function ContactPage() {
                       rows={4}
                       value={formState.message}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors resize-none"
+                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brass transition-colors resize-none"
                       placeholder="Tell us about your event..."
                     />
                   </div>
@@ -195,7 +195,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full flex items-center justify-center px-8 py-4 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/50 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-[1.02]"
+                    className="w-full flex items-center justify-center px-8 py-4 bg-brass hover:bg-brass/80 disabled:bg-brass/50 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-[1.02]"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center">
@@ -226,7 +226,7 @@ export default function ContactPage() {
               {/* Contact Cards */}
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="glass-card rounded-2xl p-6">
-                  <MapPin className="text-orange-500 mb-4" size={28} />
+                  <MapPin className="text-brass mb-4" size={28} />
                   <h3 className="text-white font-semibold mb-2">Location</h3>
                   <p className="text-gray-400 text-sm">
                     525 Waverly Avenue<br />
@@ -236,36 +236,36 @@ export default function ContactPage() {
                     href="https://www.google.com/maps/dir/?api=1&destination=525+Waverly+Ave,+Brooklyn,+NY+11238"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-3 text-orange-500 hover:text-orange-400 text-sm font-medium"
+                    className="inline-block mt-3 text-brass hover:text-sandstone text-sm font-medium"
                   >
                     Get Directions →
                   </a>
                 </div>
 
                 <div className="glass-card rounded-2xl p-6">
-                  <Phone className="text-orange-500 mb-4" size={28} />
+                  <Phone className="text-brass mb-4" size={28} />
                   <h3 className="text-white font-semibold mb-2">Phone</h3>
                   <a
                     href="tel:917-771-4922"
-                    className="text-gray-400 hover:text-orange-500 transition-colors"
+                    className="text-gray-400 hover:text-brass transition-colors"
                   >
                     (917) 771-4922
                   </a>
                 </div>
 
                 <div className="glass-card rounded-2xl p-6">
-                  <Mail className="text-orange-500 mb-4" size={28} />
+                  <Mail className="text-brass mb-4" size={28} />
                   <h3 className="text-white font-semibold mb-2">Email</h3>
                   <a
                     href="mailto:info@sandersstudiosbk.com"
-                    className="text-gray-400 hover:text-orange-500 transition-colors text-sm"
+                    className="text-gray-400 hover:text-brass transition-colors text-sm"
                   >
                     info@sandersstudiosbk.com
                   </a>
                 </div>
 
                 <div className="glass-card rounded-2xl p-6">
-                  <Clock className="text-orange-500 mb-4" size={28} />
+                  <Clock className="text-brass mb-4" size={28} />
                   <h3 className="text-white font-semibold mb-2">Hours</h3>
                   <p className="text-gray-400 text-sm">
                     By Appointment<br />
@@ -289,7 +289,7 @@ export default function ContactPage() {
               </div>
 
               {/* Quick Note */}
-              <div className="glass-card rounded-2xl p-6 border-l-4 border-orange-500">
+              <div className="glass-card rounded-2xl p-6 border-l-4 border-brass">
                 <h3 className="text-white font-semibold mb-2">Planning Your Visit?</h3>
                 <p className="text-gray-400 text-sm">
                   We offer guided tours of all our studios. Schedule a visit to see our spaces 

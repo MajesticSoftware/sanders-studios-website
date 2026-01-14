@@ -1,205 +1,271 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
 
-const galleryImages = [
-  { id: 1, category: 'studio', title: 'Studio One - Industrial Space', description: 'Exposed brick and ambient lighting', image: '/images/86bc9b_b1bd3ee09c7740e1b410fea1977a5c87_mv2.jpg' },
-  { id: 2, category: 'studio', title: 'Studio One - Windows', description: 'Banks of industrial windows', image: '/images/86bc9b_f350280565e3457dba045f18b531e223_mv2.jpg' },
-  { id: 3, category: 'studio', title: 'Studio Two - Loft View', description: 'High ceilings and modern aesthetics', image: '/images/86bc9b_78055b914e524e82834566fc74a9bd34_mv2.jpg' },
-  { id: 4, category: 'studio', title: 'Studio Two - Clean Space', description: 'White exposed brick details', image: '/images/86bc9b_23c6aa45002f426baa26ff9b2452031d_mv2.jpg' },
-  { id: 5, category: 'studio', title: 'Studio Three - Skylight', description: 'Natural light flooding the space', image: '/images/95b1a3_e2f9563375e64d329b042c99473db383_mv2.jpg' },
-  { id: 6, category: 'studio', title: 'Studio Three - Open Floor', description: 'Massive open production space', image: '/images/95b1a3_ab90d8f50d8142a8a19ade05ee2b5706_mv2.jpg' },
-  { id: 7, category: 'studio', title: 'Studio Four - Raw Industrial', description: 'Raw character and charm', image: '/images/95b1a3_25c1d6803ca146178aace2ca143b2afe_mv2_d_5184_3456_s_4_2.jpg' },
-  { id: 8, category: 'studio', title: 'Studio Four - Versatile', description: 'Endless creative possibilities', image: '/images/95b1a3_b370fee1cbfa4351a483691e5fea21ee_mv2_d_5184_3456_s_4_2.jpg' },
-  { id: 9, category: 'events', title: 'Event Space', description: 'Ready for your special occasion', image: '/images/140a7a_861389651f0848ecae550515589f4dcc_mv2_d_3121_2341_s_2.jpg' },
-  { id: 10, category: 'events', title: 'Venue Setup', description: 'Professional event configuration', image: '/images/140a7a_b526ef76f7324211925931a58378869d_mv2_d_3264_2448_s_4_2.jpg' },
-  { id: 11, category: 'production', title: 'Production Ready', description: 'Film and photo shoot space', image: '/images/140a7a_de107f9e93314bf88b87ce237000cae1_mv2_d_5184_3456_s_4_2.jpg' },
-  { id: 12, category: 'production', title: 'Creative Space', description: 'Brooklyn creative environment', image: '/images/140a7a_6adf1dd32d7a4824ac21d379fa3497e8_mv2.png' },
+// Gallery sections with images
+const gallerySections = [
+  {
+    id: 'studios',
+    title: 'Our Studios',
+    description: 'Four unique spaces designed for creativity and production',
+    images: [
+      { id: 1, title: 'Studio One - Industrial Space', description: 'Exposed brick and ambient lighting', image: '/images/86bc9b_b1bd3ee09c7740e1b410fea1977a5c87_mv2.jpg' },
+      { id: 2, title: 'Studio One - Windows', description: 'Banks of industrial windows', image: '/images/86bc9b_f350280565e3457dba045f18b531e223_mv2.jpg' },
+      { id: 3, title: 'Studio Two - Loft View', description: 'High ceilings and modern aesthetics', image: '/images/86bc9b_78055b914e524e82834566fc74a9bd34_mv2.jpg' },
+      { id: 4, title: 'Studio Two - Clean Space', description: 'White exposed brick details', image: '/images/86bc9b_23c6aa45002f426baa26ff9b2452031d_mv2.jpg' },
+      { id: 5, title: 'Studio Three - Skylight', description: 'Natural light flooding the space', image: '/images/95b1a3_e2f9563375e64d329b042c99473db383_mv2.jpg' },
+      { id: 6, title: 'Studio Three - Open Floor', description: 'Massive open production space', image: '/images/95b1a3_ab90d8f50d8142a8a19ade05ee2b5706_mv2.jpg' },
+      { id: 7, title: 'Studio Four - Raw Industrial', description: 'Raw character and charm', image: '/images/95b1a3_25c1d6803ca146178aace2ca143b2afe_mv2_d_5184_3456_s_4_2.jpg' },
+      { id: 8, title: 'Studio Four - Versatile', description: 'Endless creative possibilities', image: '/images/95b1a3_b370fee1cbfa4351a483691e5fea21ee_mv2_d_5184_3456_s_4_2.jpg' },
+    ],
+  },
+  {
+    id: 'events',
+    title: 'Events',
+    description: 'Memorable occasions hosted at Sanders Studios',
+    images: [
+      { id: 9, title: 'Event Space', description: 'Ready for your special occasion', image: '/images/140a7a_861389651f0848ecae550515589f4dcc_mv2_d_3121_2341_s_2.jpg' },
+      { id: 10, title: 'Venue Setup', description: 'Professional event configuration', image: '/images/140a7a_b526ef76f7324211925931a58378869d_mv2_d_3264_2448_s_4_2.jpg' },
+    ],
+  },
+  {
+    id: 'production',
+    title: 'Production',
+    description: 'Film, photo, and creative productions',
+    images: [
+      { id: 11, title: 'Production Ready', description: 'Film and photo shoot space', image: '/images/140a7a_de107f9e93314bf88b87ce237000cae1_mv2_d_5184_3456_s_4_2.jpg' },
+      { id: 12, title: 'Creative Space', description: 'Brooklyn creative environment', image: '/images/140a7a_6adf1dd32d7a4824ac21d379fa3497e8_mv2.png' },
+    ],
+  },
 ];
 
-const categories = [
-  { id: 'all', label: 'All' },
-  { id: 'studio', label: 'Studios' },
-  { id: 'events', label: 'Events' },
-  { id: 'production', label: 'Production' },
-];
+// Slideshow component for each section
+function Slideshow({ 
+  images, 
+  autoPlayInterval = 5000 
+}: { 
+  images: typeof gallerySections[0]['images'];
+  autoPlayInterval?: number;
+}) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [direction, setDirection] = useState(0);
 
-export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const goToNext = useCallback(() => {
+    setDirection(1);
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  }, [images.length]);
 
-  const filteredImages = activeCategory === 'all' 
-    ? galleryImages 
-    : galleryImages.filter(img => img.category === activeCategory);
+  const goToPrev = useCallback(() => {
+    setDirection(-1);
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  }, [images.length]);
 
-  const navigateImage = (direction: 'prev' | 'next') => {
-    if (selectedImage === null) return;
-    const currentIndex = filteredImages.findIndex(img => img.id === selectedImage);
-    if (direction === 'prev') {
-      const newIndex = currentIndex > 0 ? currentIndex - 1 : filteredImages.length - 1;
-      setSelectedImage(filteredImages[newIndex].id);
-    } else {
-      const newIndex = currentIndex < filteredImages.length - 1 ? currentIndex + 1 : 0;
-      setSelectedImage(filteredImages[newIndex].id);
-    }
+  const goToSlide = (index: number) => {
+    setDirection(index > currentIndex ? 1 : -1);
+    setCurrentIndex(index);
   };
 
+  // Auto-play functionality
+  useEffect(() => {
+    if (!isPlaying) return;
+    const interval = setInterval(goToNext, autoPlayInterval);
+    return () => clearInterval(interval);
+  }, [isPlaying, goToNext, autoPlayInterval]);
+
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      zIndex: 0,
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
+  };
+
+  const currentImage = images[currentIndex];
+
+  return (
+    <div className="relative w-full">
+      {/* Main slideshow container */}
+      <div className="relative aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden glass-card">
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.div
+            key={currentIndex}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{
+              x: { type: 'spring', stiffness: 300, damping: 30 },
+              opacity: { duration: 0.2 },
+            }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={currentImage.image}
+              alt={currentImage.title}
+              fill
+              className="object-cover"
+              priority={currentIndex === 0}
+            />
+            {/* Gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            
+            {/* Caption */}
+            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+              <motion.h3 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-xl md:text-2xl font-bold text-white mb-2"
+              >
+                {currentImage.title}
+              </motion.h3>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="text-white/80 text-sm md:text-base"
+              >
+                {currentImage.description}
+              </motion.p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Navigation arrows */}
+        <button
+          onClick={(e) => { e.stopPropagation(); goToPrev(); }}
+          className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-brass/80 rounded-full text-white transition-all duration-300 z-10"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          onClick={(e) => { e.stopPropagation(); goToNext(); }}
+          className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-brass/80 rounded-full text-white transition-all duration-300 z-10"
+          aria-label="Next slide"
+        >
+          <ChevronRight size={24} />
+        </button>
+
+        {/* Play/Pause button */}
+        <button
+          onClick={() => setIsPlaying(!isPlaying)}
+          className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-brass/80 rounded-full text-white transition-all duration-300 z-10"
+          aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
+        >
+          {isPlaying ? <Pause size={18} /> : <Play size={18} />}
+        </button>
+
+        {/* Slide counter */}
+        <div className="absolute top-4 left-4 px-3 py-1 bg-black/50 rounded-full text-white text-sm z-10">
+          {currentIndex + 1} / {images.length}
+        </div>
+      </div>
+
+      {/* Thumbnail navigation */}
+      <div className="flex justify-center gap-2 mt-4 overflow-x-auto pb-2">
+        {images.map((img, index) => (
+          <button
+            key={img.id}
+            onClick={() => goToSlide(index)}
+            className={`relative w-16 h-12 md:w-20 md:h-14 rounded-lg overflow-hidden flex-shrink-0 transition-all duration-300 ${
+              index === currentIndex 
+                ? 'ring-2 ring-brass scale-105' 
+                : 'opacity-60 hover:opacity-100'
+            }`}
+          >
+            <Image
+              src={img.image}
+              alt={img.title}
+              fill
+              className="object-cover"
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* Progress dots (mobile-friendly alternative) */}
+      <div className="flex justify-center gap-2 mt-4 md:hidden">
+        {images.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => goToSlide(index)}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              index === currentIndex ? 'bg-brass w-6' : 'bg-white/30'
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function GalleryPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24">
       {/* Hero Section */}
-      <section className="py-20">
+      <section className="py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-16"
+            className="text-center mb-12 md:mb-16"
           >
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
               <span className="gradient-text">Gallery</span>
             </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
               Explore our spaces and see how others have transformed Sanders Studios 
               for their unique events and productions.
             </p>
           </motion.div>
 
-          {/* Category Filter */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-wrap justify-center gap-4 mb-12"
-          >
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setActiveCategory(category.id)}
-                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-                  activeCategory === category.id
-                    ? 'bg-orange-500 text-white'
-                    : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
-                }`}
+          {/* Gallery Sections */}
+          <div className="space-y-16 md:space-y-24">
+            {gallerySections.map((section, sectionIndex) => (
+              <motion.div
+                key={section.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: sectionIndex * 0.1 }}
               >
-                {category.label}
-              </button>
+                {/* Section header */}
+                <div className="mb-6 md:mb-8">
+                  <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                    {section.title}
+                  </h2>
+                  <p className="text-gray-400">{section.description}</p>
+                </div>
+
+                {/* Slideshow */}
+                <Slideshow 
+                  images={section.images} 
+                  autoPlayInterval={5000 + sectionIndex * 500} 
+                />
+              </motion.div>
             ))}
-          </motion.div>
-
-          {/* Gallery Grid */}
-          <motion.div
-            layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredImages.map((image, index) => (
-                <motion.div
-                  key={image.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ delay: index * 0.05 }}
-                  onClick={() => setSelectedImage(image.id)}
-                  className="group cursor-pointer"
-                >
-                  <div className="relative aspect-square rounded-2xl overflow-hidden glass-card">
-                    <Image
-                      src={image.image}
-                      alt={image.title}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    
-                    {/* Overlay on hover */}
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                      <h3 className="text-white font-semibold">{image.title}</h3>
-                      <p className="text-gray-300 text-sm">{image.description}</p>
-                    </div>
-
-                    {/* Category badge */}
-                    <div className="absolute top-3 left-3">
-                      <span className="text-xs font-medium px-2 py-1 rounded-full bg-black/50 text-white capitalize">
-                        {image.category}
-                      </span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedImage !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
-            onClick={() => setSelectedImage(null)}
-          >
-            {/* Close button */}
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 p-2 text-white/70 hover:text-white transition-colors z-10"
-            >
-              <X size={32} />
-            </button>
-
-            {/* Navigation */}
-            <button
-              onClick={(e) => { e.stopPropagation(); navigateImage('prev'); }}
-              className="absolute left-4 p-2 text-white/70 hover:text-white transition-colors z-10"
-            >
-              <ChevronLeft size={40} />
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); navigateImage('next'); }}
-              className="absolute right-4 p-2 text-white/70 hover:text-white transition-colors z-10"
-            >
-              <ChevronRight size={40} />
-            </button>
-
-            {/* Image Container */}
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-4xl w-full"
-            >
-              {(() => {
-                const image = galleryImages.find(img => img.id === selectedImage);
-                if (!image) return null;
-                return (
-                  <div className="glass-card rounded-3xl overflow-hidden">
-                    <div className="relative aspect-video">
-                      <Image
-                        src={image.image}
-                        alt={image.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <h2 className="text-2xl font-bold text-white mb-2">{image.title}</h2>
-                      <p className="text-gray-400">{image.description}</p>
-                    </div>
-                  </div>
-                );
-              })()}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-t from-orange-500/10 to-transparent">
+      <section className="py-20 bg-gradient-to-t from-brass/10 to-transparent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -214,7 +280,7 @@ export default function GalleryPage() {
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center justify-center px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center justify-center px-8 py-4 bg-brass hover:bg-brass/80 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105"
             >
               Get Started
             </a>
