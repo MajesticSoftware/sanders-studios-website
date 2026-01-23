@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/services', label: 'SERVICES' },
   { href: '/gallery', label: 'GALLERY' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/booking', label: 'BOOK NOW' },
   { href: '/contact', label: 'CONTACT' },
 ];
 

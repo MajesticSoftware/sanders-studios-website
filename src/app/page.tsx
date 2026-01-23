@@ -86,7 +86,7 @@ export default function Home() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/contact"
+                href="/booking"
                 className="inline-flex items-center justify-center px-8 py-4 bg-brass hover:bg-brass/90 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 animate-pulse-glow"
               >
                 Book a Tour

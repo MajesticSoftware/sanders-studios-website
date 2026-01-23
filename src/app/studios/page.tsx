@@ -243,7 +243,7 @@ export default function StudiosPage() {
               Schedule a tour and experience our studios in person. Our team will help you find the perfect space for your event.
             </p>
             <Link
-              href="/contact"
+              href="/booking"
               className="inline-flex items-center justify-center px-8 py-4 bg-brass hover:bg-brass/80 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105"
             >
               Book a Tour

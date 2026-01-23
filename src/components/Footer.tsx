@@ -58,6 +58,7 @@ export default function Footer() {
                 { href: '/services', label: 'Services' },
                 { href: '/gallery', label: 'Gallery' },
                 { href: '/faq', label: 'FAQ' },
+                { href: '/booking', label: 'Book Now' },
                 { href: '/contact', label: 'Contact' },
               ].map((link) => (
                 <li key={link.href}>
