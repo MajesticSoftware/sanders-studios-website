@@ -80,9 +80,9 @@ const studios = [
     id: 'four',
     name: 'STUDIO FOUR',
     subtitle: 'The Raw Industrial',
-    description: 'Studio Four has an identity all its own. Whether a brewery, movie set or runway show for fashion week. Let your imagination run wild in this raw and industrial space.',
+    description: 'Studio Four has an identity all its own. At 9,200 square feet, whether a brewery, movie set or runway show for fashion week—let your imagination run wild in this raw and industrial space.',
     capacity: 'Versatile',
-    sqft: 'Variable',
+    sqft: '9,200 sq ft',
     level: 'Ground Level',
     features: [
       'Raw Industrial Aesthetic',
@@ -130,7 +130,7 @@ export default function StudiosPage() {
           >
             {[
               { value: '4', label: 'Studios' },
-              { value: '11,000+', label: 'Total Sq Ft' },
+              { value: '20,000+', label: 'Total Sq Ft' },
               { value: '300+', label: 'Max Capacity' },
               { value: '6', label: 'Restrooms' },
             ].map((stat, index) => (
@@ -225,6 +225,39 @@ export default function StudiosPage() {
               </div>
             </motion.div>
           ))}
+        </div>
+      </section>
+
+      {/* Floor Plans Section */}
+      <section className="py-20 bg-gradient-to-b from-transparent to-white/5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Floor <span className="gradient-text">Plans</span>
+            </h2>
+            <p className="text-gray-400">
+              View detailed layouts of each studio space
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-card rounded-3xl overflow-hidden p-4"
+          >
+            <Image
+              src="/images/floorplans.png"
+              alt="Sanders Studios Floor Plans"
+              width={800}
+              height={5357}
+              className="w-full h-auto rounded-2xl"
+            />
+          </motion.div>
         </div>
       </section>
 

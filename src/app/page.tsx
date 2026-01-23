@@ -61,23 +61,18 @@ export default function Home() {
           >
             {/* Full Logo */}
             <div className="mb-8">
-              <div className="relative w-[280px] md:w-[400px] h-[120px] md:h-[170px] mx-auto bg-white/95 rounded-lg shadow-2xl p-2">
+              <div className="relative w-[320px] md:w-[450px] h-[140px] md:h-[200px] mx-auto">
                 <Image
-                  src="/images/SANDERS_STUDIOS_FinalLogo.jpg"
+                  src="/images/logo-transparent.png"
                   alt="Sanders Studios Brooklyn New York"
                   fill
-                  className="object-contain"
+                  className="object-contain drop-shadow-2xl"
                   priority
                 />
               </div>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-              <span className="text-white drop-shadow-lg">SANDERS</span>
-              <br />
-              <span className="gradient-text">STUDIOS</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-4 drop-shadow-lg">
+                        <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-4 drop-shadow-lg">
               Brooklyn&apos;s Premier Versatile Production & Event Space
             </p>
             <p className="text-white/70 max-w-xl mx-auto mb-10 bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full inline-block drop-shadow-md">

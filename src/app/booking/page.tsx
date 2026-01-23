@@ -34,7 +34,7 @@ const studios = [
     id: 'four',
     name: 'Studio Four',
     subtitle: 'The Raw Industrial',
-    description: 'Versatile raw space for any production',
+    description: '9,200 sq ft versatile raw space for any production',
     icon: Users,
     calendarUrl: 'https://calendar.google.com/calendar/appointments/AcZssZ0lX22oSQPBPezM3mA2q0CvGSX2AiYmLziAkTs=?gv=true',
   },

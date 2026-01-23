@@ -28,10 +28,10 @@ export default function Navigation() {
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="relative w-12 h-8 overflow-hidden"
+                className="relative w-14 h-10 overflow-hidden"
               >
                 <Image
-                  src="/images/SANDERS_STUDIOS_FinalLogo.jpg"
+                  src="/images/logo-transparent.png"
                   alt="Sanders Studios"
                   fill
                   className="object-contain"
