@@ -23,21 +23,42 @@ const gallerySections = [
     ],
   },
   {
-    id: 'events',
-    title: 'Events',
-    description: 'Memorable occasions hosted at Sanders Studios',
-    images: [
-      { id: 9, title: 'Event Space', description: 'Ready for your special occasion', image: '/images/140a7a_861389651f0848ecae550515589f4dcc_mv2_d_3121_2341_s_2.jpg' },
-      { id: 10, title: 'Venue Setup', description: 'Professional event configuration', image: '/images/140a7a_b526ef76f7324211925931a58378869d_mv2_d_3264_2448_s_4_2.jpg' },
-    ],
-  },
-  {
     id: 'production',
     title: 'Production',
     description: 'Film, photo, and creative productions',
     images: [
       { id: 11, title: 'Production Ready', description: 'Film and photo shoot space', image: '/images/140a7a_de107f9e93314bf88b87ce237000cae1_mv2_d_5184_3456_s_4_2.jpg' },
       { id: 12, title: 'Creative Space', description: 'Brooklyn creative environment', image: '/images/140a7a_6adf1dd32d7a4824ac21d379fa3497e8_mv2.png' },
+    ],
+  },
+];
+
+// Events section with tabs
+const eventsTabs = [
+  {
+    id: 'general',
+    label: 'General Events',
+    images: [
+      { id: 9, title: 'Event Space', description: 'Ready for your special occasion', image: '/images/140a7a_861389651f0848ecae550515589f4dcc_mv2_d_3121_2341_s_2.jpg' },
+      { id: 10, title: 'Venue Setup', description: 'Professional event configuration', image: '/images/140a7a_b526ef76f7324211925931a58378869d_mv2_d_3264_2448_s_4_2.jpg' },
+    ],
+  },
+  {
+    id: 'pitch-competition',
+    label: 'Student Pitch Competition',
+    images: [
+      { id: 13, title: 'Competition Kickoff', description: 'Students gather for the pitch event', image: '/SandersStudioPitchCompetition/DSCF3446.JPG' },
+      { id: 14, title: 'Presentation Time', description: 'Entrepreneurs share their ideas', image: '/SandersStudioPitchCompetition/DSCF3499.jpg' },
+      { id: 15, title: 'Engaged Audience', description: 'Attendees listening to pitches', image: '/SandersStudioPitchCompetition/DSCF3526.JPG' },
+      { id: 16, title: 'Pitch Session', description: 'Students presenting their ventures', image: '/SandersStudioPitchCompetition/DSCF3544.JPG' },
+      { id: 17, title: 'Panel Discussion', description: 'Judges and participants in discussion', image: '/SandersStudioPitchCompetition/DSCF3642.JPG' },
+      { id: 18, title: 'Networking Moment', description: 'Building connections at the event', image: '/SandersStudioPitchCompetition/DSCF3651.JPG' },
+      { id: 19, title: 'Q&A Session', description: 'Questions from the audience', image: '/SandersStudioPitchCompetition/DSCF3692.jpg' },
+      { id: 20, title: 'Team Collaboration', description: 'Groups working together', image: '/SandersStudioPitchCompetition/DSCF3705.JPG' },
+      { id: 21, title: 'Event Highlights', description: 'Capturing the energy of the competition', image: '/SandersStudioPitchCompetition/DSCF3709.JPG' },
+      { id: 22, title: 'Finalist Presentations', description: 'Top teams making their final pitches', image: '/SandersStudioPitchCompetition/DSCF3711.JPG' },
+      { id: 23, title: 'Award Ceremony', description: 'Recognizing outstanding entrepreneurs', image: '/SandersStudioPitchCompetition/DSCF3718.JPG' },
+      { id: 24, title: 'Celebration', description: 'Winners celebrating their success', image: '/SandersStudioPitchCompetition/DSCF3721.JPG' },
     ],
   },
 ];
@@ -216,6 +237,9 @@ function Slideshow({
 }
 
 export default function GalleryPage() {
+  const [activeEventTab, setActiveEventTab] = useState(eventsTabs[0].id);
+  const activeEventImages = eventsTabs.find(tab => tab.id === activeEventTab)?.images || eventsTabs[0].images;
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24">
       {/* Hero Section */}
@@ -237,29 +261,80 @@ export default function GalleryPage() {
 
           {/* Gallery Sections */}
           <div className="space-y-16 md:space-y-24">
-            {gallerySections.map((section, sectionIndex) => (
-              <motion.div
-                key={section.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: sectionIndex * 0.1 }}
-              >
-                {/* Section header */}
-                <div className="mb-6 md:mb-8">
-                  <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                    {section.title}
-                  </h2>
-                  <p className="text-gray-400">{section.description}</p>
-                </div>
+            {/* Studios Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="mb-6 md:mb-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                  {gallerySections[0].title}
+                </h2>
+                <p className="text-gray-400">{gallerySections[0].description}</p>
+              </div>
+              <Slideshow images={gallerySections[0].images} autoPlayInterval={5000} />
+            </motion.div>
 
-                {/* Slideshow */}
-                <Slideshow 
-                  images={section.images} 
-                  autoPlayInterval={5000 + sectionIndex * 500} 
-                />
-              </motion.div>
-            ))}
+            {/* Events Section with Tabs */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+            >
+              <div className="mb-6 md:mb-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                  Events
+                </h2>
+                <p className="text-gray-400 mb-6">Memorable occasions hosted at Sanders Studios</p>
+                
+                {/* Event Tabs */}
+                <div className="flex flex-wrap gap-2">
+                  {eventsTabs.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveEventTab(tab.id)}
+                      className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                        activeEventTab === tab.id
+                          ? 'bg-brass text-white'
+                          : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white border border-white/10'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeEventTab}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <Slideshow images={activeEventImages} autoPlayInterval={5500} />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
+
+            {/* Production Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <div className="mb-6 md:mb-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                  {gallerySections[1].title}
+                </h2>
+                <p className="text-gray-400">{gallerySections[1].description}</p>
+              </div>
+              <Slideshow images={gallerySections[1].images} autoPlayInterval={6000} />
+            </motion.div>
           </div>
         </div>
       </section>
