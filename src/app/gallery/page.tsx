@@ -61,6 +61,26 @@ const eventsTabs = [
       { id: 24, title: 'Celebration', description: 'Winners celebrating their success', image: '/SandersStudioPitchCompetition/DSCF3721.JPG' },
     ],
   },
+  {
+    id: 'jack-jill-holiday',
+    label: 'Jack & Jill Brooklyn Holiday Party',
+    images: [
+      { id: 25, title: 'Party Kickoff', description: 'Guests arriving at the holiday celebration', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-1.jpg' },
+      { id: 26, title: 'Holiday Festivities', description: 'Celebrating the season together', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-2.jpg' },
+      { id: 27, title: 'Group Gathering', description: 'Friends enjoying the party', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-5.jpg' },
+      { id: 28, title: 'Party Moments', description: 'Capturing the fun', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-10.jpg' },
+      { id: 29, title: 'Dance Floor', description: 'Teens having a blast', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-18.jpg' },
+      { id: 30, title: 'Holiday Cheer', description: 'Spreading joy and laughter', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-25.jpg' },
+      { id: 31, title: 'Party Vibes', description: 'The energy of the celebration', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-52.jpg' },
+      { id: 32, title: 'Group Photo', description: 'Memorable moments with friends', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-61.jpg' },
+      { id: 33, title: 'Celebration Time', description: 'Holiday party in full swing', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-78.jpg' },
+      { id: 34, title: 'Fun Moments', description: 'Creating lasting memories', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-102.jpg' },
+      { id: 35, title: 'Party Highlights', description: 'Best moments of the night', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-110.jpg' },
+      { id: 36, title: 'Holiday Spirit', description: 'Celebrating in style', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-128.jpg' },
+      { id: 37, title: 'Teen Celebration', description: 'Youth enjoying the festivities', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-168.jpg' },
+      { id: 38, title: 'Grand Finale', description: 'Wrapping up an amazing night', image: '/Jack&JillBrooklynHolidayParty/JJBKHolidayTeenParty-247.jpg' },
+    ],
+  },
 ];
 
 // Slideshow component for each section
