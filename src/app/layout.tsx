@@ -13,6 +13,17 @@ export const metadata: Metadata = {
   title: "Sanders Studios BK | Versatile Production & Event Space in Brooklyn",
   description: "Brooklyn's premier versatile production and event space. Four unique studios featuring exposed brick, industrial windows, skylights, and high ceilings. Perfect for photoshoots, workshops, events, and more.",
   keywords: ["Brooklyn event space", "photo studio Brooklyn", "production space NYC", "Sanders Studios", "event venue Brooklyn", "industrial loft rental"],
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png' },
+    ],
+  },
+  manifest: '/site.webmanifest',
   openGraph: {
     title: "Sanders Studios BK",
     description: "Brooklyn's premier versatile production and event space",
