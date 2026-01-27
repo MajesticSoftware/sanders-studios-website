@@ -107,7 +107,7 @@ export default function Home() {
           >
             {[
               { value: '4', label: 'Unique Studios' },
-              { value: '3,500+', label: 'Sq Ft Space' },
+              { value: '20,000+', label: 'Sq Ft Space' },
               { value: '300+', label: 'Max Capacity' },
               { value: '10+', label: 'Years Experience' },
             ].map((stat, index) => (
