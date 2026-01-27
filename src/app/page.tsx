@@ -63,7 +63,7 @@ export default function Home() {
             <div className="mb-8">
               <div className="relative w-[320px] md:w-[450px] h-[140px] md:h-[200px] mx-auto">
                 <Image
-                  src="/images/logo-transparent.png"
+                  src="/NewLogoSanders.png"
                   alt="Sanders Studios Brooklyn New York"
                   fill
                   className="object-contain drop-shadow-2xl"
@@ -72,10 +72,10 @@ export default function Home() {
               </div>
             </div>
             
-                        <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-4 drop-shadow-lg">
+                        <p className="text-xl md:text-2xl text-gray-800 max-w-2xl mx-auto mb-4 bg-white/90 backdrop-blur-sm px-6 py-3 rounded-xl inline-block">
               Brooklyn&apos;s Premier Versatile Production & Event Space
             </p>
-            <p className="text-white/70 max-w-xl mx-auto mb-10 bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full inline-block drop-shadow-md">
+            <p className="text-gray-700 max-w-xl mx-auto mb-10 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full inline-block">
               525 Waverly Avenue, Brooklyn, NY 11238
             </p>
             
