@@ -1,12 +1,10 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight, Camera, Users, Calendar, Sparkles } from 'lucide-react';
 
-const CityScene = dynamic(() => import('@/components/CityScene'), { ssr: false });
 
 const studios = [
   {
@@ -49,7 +47,17 @@ const steps = [
 export default function Home() {
   return (
     <>
-      <CityScene />
+      {/* Logo Background */}
+      <div className="fixed inset-0 -z-10">
+        <Image
+          src="/FinalLogoImproved.jpg"
+          alt="Sanders Studios Background"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/60" />
+      </div>
       
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center pt-20">
@@ -59,20 +67,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            {/* Full Logo */}
-            <div className="mb-8">
-              <div className="relative w-[320px] md:w-[450px] h-[140px] md:h-[200px] mx-auto">
-                <Image
-                  src="/FinalLogoImproved.jpg"
-                  alt="Sanders Studios Brooklyn New York"
-                  fill
-                  className="object-contain drop-shadow-2xl"
-                  priority
-                />
-              </div>
-            </div>
-            
-            <div className="flex flex-col items-center gap-3 mb-10">
+            <div className="flex flex-col items-center gap-3 mb-10 mt-32">
               <p className="text-xl md:text-2xl text-gray-800 bg-white/90 backdrop-blur-sm px-6 py-3 rounded-xl">
                 Brooklyn&apos;s Premier Versatile Production & Event Space
               </p>
