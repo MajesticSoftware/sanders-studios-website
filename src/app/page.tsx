@@ -230,7 +230,7 @@ export default function Home() {
             className="text-center mt-12"
           >
             <Link
-              href="/studios"
+              href="/floorplans"
               className="inline-flex items-center text-brass hover:text-sandstone font-medium transition-colors"
             >
               View Floor Plans

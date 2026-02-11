@@ -9,6 +9,7 @@ import { Menu, X, Instagram, Facebook } from 'lucide-react';
 const navLinks = [
   { href: '/', label: 'HOME' },
   { href: '/studios', label: 'STUDIOS' },
+  { href: '/floorplans', label: 'FLOORPLANS' },
   { href: '/services', label: 'SERVICES' },
   { href: '/gallery', label: 'GALLERY' },
   { href: '/faq', label: 'FAQ' },

@@ -55,6 +55,7 @@ export default function Footer() {
               {[
                 { href: '/', label: 'Home' },
                 { href: '/studios', label: 'Studios' },
+                { href: '/floorplans', label: 'Floorplans' },
                 { href: '/services', label: 'Services' },
                 { href: '/gallery', label: 'Gallery' },
                 { href: '/faq', label: 'FAQ' },
